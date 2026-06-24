@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAKURA BISTRO | 四季の恵みを、心を込めた一皿に</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --brown: #2C1810;
+            --brown-mid: #5C3D2E;
+            --gold: #C9A96E;
+            --gold-light: #E8C98A;
+            --red: #A0272A;
+            --cream: #FAF6F0;
+            --cream-2: #F2EBE0;
+            --cream-3: #E8DDD0;
+            --text: #2C1810;
+            --text-muted: #7A5C48;
+            --border: #DDD0C0;
+            --white: #FFFFFF;
+            --radius: 10px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.75;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0 56px;
+            height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 246, 240, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+        .nav-logo-en {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brown);
+            letter-spacing: 0.15em;
+            line-height: 1;
+        }
+        .nav-logo-ja {
+            font-size: 0.62rem;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            font-weight: 500;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--brown); }
+        .nav-reserve {
+            background: var(--brown) !important;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-weight: 700 !important;
+            letter-spacing: 0.05em;
+        }
+        .nav-reserve:hover { background: var(--brown-mid) !important; }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--brown);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--brown);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 60%, rgba(201,169,110,0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 30%, rgba(160,39,42,0.15) 0%, transparent 40%),
+                linear-gradient(160deg, #1A0E08 0%, #2C1810 40%, #1F120A 100%);
+        }
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            background-image:
+                repeating-linear-gradient(45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 20px),
+                repeating-linear-gradient(-45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 20px);
+        }
+        .hero-content {
+            position: relative;
+            text-align: center;
+            color: white;
+            padding: 0 24px;
+        }
+        .hero-sub-title {
+            font-size: 0.75rem;
+            letter-spacing: 0.35em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            font-weight: 500;
+        }
+        .hero h1 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(2.4rem, 6vw, 4.8rem);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: white;
+        }
+        .hero h1 span { color: var(--gold); }
+        .hero-tagline {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 0.08em;
+            margin-bottom: 48px;
+            line-height: 1.9;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: var(--brown);
+            padding: 14px 40px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            transition: all 0.25s;
+        }
+        .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            padding: 14px 40px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.25s;
+        }
+        .btn-outline-white:hover { border-color: var(--gold); color: var(--gold); }
+        .hero-scroll {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero-scroll::after {
+            content: '';
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+        }
+
+        /* CONCEPT */
+        .concept {
+            padding: 100px 56px;
+            background: var(--cream);
+        }
+        .concept-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .concept-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .concept h2 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 700;
+            color: var(--brown);
+            line-height: 1.4;
+            margin-bottom: 24px;
+            letter-spacing: 0.05em;
+        }
+        .concept p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 2;
+            margin-bottom: 16px;
+        }
+        .concept-divider {
+            width: 48px;
+            height: 2px;
+            background: var(--gold);
+            margin: 32px 0;
+        }
+        .concept-visual {
+            position: relative;
+        }
+        .concept-main-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #3D1F10, #5C3D2E);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        .concept-accent-img {
+            position: absolute;
+            bottom: -28px;
+            right: -28px;
+            width: 48%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1A0E08, #2C1810);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            border: 4px solid var(--cream);
+        }
+
+        /* FEATURED DISHES */
+        .featured {
+            padding: 80px 56px;
+            background: var(--brown);
+            color: white;
+        }
+        .featured-inner { max-width: 1100px; margin: 0 auto; }
+        .featured-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .featured h2 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+            letter-spacing: 0.05em;
+        }
+        .featured-desc { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 48px; line-height: 1.8; }
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .dish-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201,169,110,0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .dish-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.08);
+        }
+        .dish-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+        }
+        .dish-img-1 { background: linear-gradient(135deg, #3D1A08, #6B2D0C); }
+        .dish-img-2 { background: linear-gradient(135deg, #0A1A2A, #1A3A5C); }
+        .dish-img-3 { background: linear-gradient(135deg, #1A1A0A, #3A3A0A); }
+        .dish-body { padding: 24px; }
+        .dish-season {
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .dish-name {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .dish-desc { color: rgba(255,255,255,0.6); font-size: 0.84rem; line-height: 1.75; margin-bottom: 16px; }
+        .dish-price { color: var(--gold); font-size: 0.9rem; font-weight: 600; }
+
+        /* MENU */
+        .menu { padding: 100px 56px; background: var(--cream-2); }
+        .menu-inner { max-width: 1100px; margin: 0 auto; }
+        .menu-header { text-align: center; margin-bottom: 48px; }
+        .menu-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .menu h2 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 700;
+            color: var(--brown);
+            letter-spacing: 0.05em;
+        }
+        .menu-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--cream-3);
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 48px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .menu-tab {
+            padding: 10px 36px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            letter-spacing: 0.05em;
+        }
+        .menu-tab.active {
+            background: var(--brown);
+            color: white;
+        }
+        .menu-content { display: none; }
+        .menu-content.active { display: block; }
+        .menu-section-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--brown);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0 0 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+            margin-top: 36px;
+        }
+        .menu-section-title:first-child { margin-top: 0; }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--border);
+            gap: 20px;
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item-info {}
+        .menu-item-name { font-size: 0.95rem; font-weight: 600; color: var(--brown); margin-bottom: 3px; }
+        .menu-item-desc { font-size: 0.8rem; color: var(--text-muted); }
+        .menu-item-price { font-size: 0.92rem; font-weight: 700; color: var(--gold); white-space: nowrap; flex-shrink: 0; }
+        .menu-note {
+            margin-top: 32px;
+            padding: 16px 20px;
+            background: var(--cream);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* CHEF */
+        .chef { padding: 100px 56px; background: var(--cream); }
+        .chef-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 72px;
+            align-items: center;
+        }
+        .chef-text .chef-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .chef-text h2 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+            font-weight: 700;
+            color: var(--brown);
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+        .chef-role { color: var(--gold); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 24px; }
+        .chef-text p { color: var(--text-muted); font-size: 0.9rem; line-height: 2; margin-bottom: 14px; }
+        .chef-photo {
+            width: 360px;
+            height: 360px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3D1F10, #5C3D2E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            position: relative;
+        }
+        .chef-photo::after {
+            content: 'Chef';
+            position: absolute;
+            bottom: -16px;
+            right: -16px;
+            background: var(--gold);
+            color: var(--brown);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            padding: 8px 16px;
+            border-radius: 4px;
+        }
+
+        /* ACCESS */
+        .access { padding: 100px 56px; background: var(--cream-2); }
+        .access-inner { max-width: 1100px; margin: 0 auto; }
+        .access-header { text-align: center; margin-bottom: 56px; }
+        .access-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .access h2 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 700;
+            color: var(--brown);
+            letter-spacing: 0.05em;
+        }
+        .access-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .access-map {
+            background: linear-gradient(135deg, #2A1A10, #3D2518);
+            border-radius: 12px;
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            gap: 12px;
+        }
+        .access-map-icon { font-size: 3rem; }
+        .access-map p { font-size: 0.82rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
+        .access-info { padding: 8px 0; }
+        .access-info-row {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .access-info-row:last-child { border-bottom: none; }
+        .access-info-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            min-width: 80px;
+            padding-top: 2px;
+        }
+        .access-info-value { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; }
+        .access-info-value strong { color: var(--brown); font-weight: 600; display: block; }
+
+        /* RESERVE CTA */
+        .reserve {
+            padding: 96px 56px;
+            background: var(--brown);
+            text-align: center;
+        }
+        .reserve-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .reserve h2 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            letter-spacing: 0.06em;
+        }
+        .reserve p { color: rgba(255,255,255,0.65); font-size: 0.92rem; margin-bottom: 40px; line-height: 1.85; }
+
+        /* FOOTER */
+        footer {
+            background: #1A0E08;
+            color: rgba(255,255,255,0.55);
+            padding: 56px 56px 32px;
+        }
+        .footer-inner { max-width: 1100px; margin: 0 auto; }
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 56px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 28px;
+        }
+        .footer-logo-en {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.15em;
+            margin-bottom: 4px;
+        }
+        .footer-logo-ja { font-size: 0.62rem; color: var(--gold); letter-spacing: 0.2em; margin-bottom: 20px; }
+        .footer-desc { font-size: 0.82rem; line-height: 1.85; }
+        .footer-col h4 {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.84rem;
+            transition: color 0.2s;
+        }
+        .footer-col ul li a:hover { color: var(--gold); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 72px;
+                left: 0; right: 0;
+                background: var(--cream);
+                padding: 24px 20px;
+                border-bottom: 1px solid var(--border);
+                gap: 16px;
+                z-index: 999;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            }
+            .nav-toggle { display: block; }
+            section, .concept, .featured, .menu, .chef, .access, .reserve { padding: 64px 20px; }
+            .concept-inner { grid-template-columns: 1fr; }
+            .concept-visual { padding-bottom: 28px; }
+            .concept-accent-img { right: -12px; bottom: -12px; }
+            .chef-inner { grid-template-columns: 1fr; }
+            .chef-photo { width: 100%; height: 260px; font-size: 5rem; }
+            .chef-photo::after { bottom: -12px; right: 12px; }
+            .access-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .footer-top { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+            footer { padding: 40px 20px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#" class="nav-logo">
+        <div class="nav-logo-en">SAKURA BISTRO</div>
+        <div class="nav-logo-ja">桜ビストロ</div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#concept">コンセプト</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#chef">シェフ</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="#reserve" class="nav-reserve">ご予約</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+        <div class="hero-sub-title">Since 2018 · Shibuya, Tokyo</div>
+        <h1>SAKURA<br><span>BISTRO</span></h1>
+        <p class="hero-tagline">
+            四季の恵みを、心を込めた一皿に。<br>
+            日本の食材と、フランスの技法が織りなす物語。
+        </p>
+        <div class="hero-buttons">
+            <a href="#reserve" class="btn-gold">ご予約はこちら</a>
+            <a href="#menu" class="btn-outline-white">メニューを見る</a>
+        </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept" id="concept">
+    <div class="concept-inner">
+        <div>
+            <div class="concept-label">Our Concept</div>
+            <h2>旬の食材と丁寧な仕事。<br>心が和む、日仏融合の食卓。</h2>
+            <div class="concept-divider"></div>
+            <p>
+                SAKURA BISTROは2018年、東京・渋谷にオープンしました。
+                フランスで修業を積んだシェフが、日本各地から厳選した旬の食材を、
+                フランス料理の技法と日本の繊細な感覚で仕上げます。
+            </p>
+            <p>
+                「食事は、人生の豊かさそのもの」という信念のもと、
+                日常の延長線上にある、少し特別なひとときをお届けします。
+                記念日にも、ちょっとした贅沢にも。
+            </p>
+        </div>
+        <div class="concept-visual">
+            <div class="concept-main-img">🍽️</div>
+            <div class="concept-accent-img">🌸</div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED DISHES -->
+<section class="featured" id="featured">
+    <div class="featured-inner">
+        <div class="featured-label">Featured Dishes</div>
+        <h2>今月のおすすめ</h2>
+        <p class="featured-desc">旬の食材を活かした、今だけの味わいをお楽しみください。</p>
+        <div class="dishes-grid">
+            <div class="dish-card">
+                <div class="dish-img dish-img-1">🥩</div>
+                <div class="dish-body">
+                    <div class="dish-season">🌿 夏の旬</div>
+                    <div class="dish-name">黒毛和牛フィレのポワレ<br>夏野菜のラタトゥイユ添え</div>
+                    <p class="dish-desc">鹿児島産黒毛和牛フィレ肉を丁寧に火入れ。色鮮やかな夏野菜と爽やかなトマトソースとともに。</p>
+                    <div class="dish-price">¥4,800（税込）</div>
+                </div>
+            </div>
+            <div class="dish-card">
+                <div class="dish-img dish-img-2">🐟</div>
+                <div class="dish-body">
+                    <div class="dish-season">🌊 本日の鮮魚</div>
+                    <div class="dish-name">真鯛のブール・ブランソース<br>ズッキーニとバジルの香り</div>
+                    <p class="dish-desc">長崎産真鯛を香ばしくソテー。バターとワインの白い泡ソースが、繊細な魚の旨みを引き立てます。</p>
+                    <div class="dish-price">¥3,600（税込）</div>
+                </div>
+            </div>
+            <div class="dish-card">
+                <div class="dish-img dish-img-3">🍮</div>
+                <div class="dish-body">
+                    <div class="dish-season">🍯 デザート</div>
+                    <div class="dish-name">抹茶のクレームブリュレ<br>黒豆のコンポート</div>
+                    <p class="dish-desc">京都産宇治抹茶を贅沢に使ったクレームブリュレ。表面はパリッと、中は滑らか。和の甘みと重なる。</p>
+                    <div class="dish-price">¥1,200（税込）</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+    <div class="menu-inner">
+        <div class="menu-header">
+            <div class="menu-label">Menu</div>
+            <h2>メニュー</h2>
+        </div>
+        <div class="menu-tabs">
+            <button class="menu-tab active" onclick="switchTab(this, 'lunch')">ランチ</button>
+            <button class="menu-tab" onclick="switchTab(this, 'dinner')">ディナー</button>
+        </div>
+
+        <!-- LUNCH -->
+        <div class="menu-content active" id="tab-lunch">
+            <div class="menu-section-title">Plat · メインプレート</div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">本日の魚料理</div>
+                    <div class="menu-item-desc">スープ、サラダ、パン付き</div>
+                </div>
+                <div class="menu-item-price">¥1,800</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">本日の肉料理</div>
+                    <div class="menu-item-desc">スープ、サラダ、パン付き</div>
+                </div>
+                <div class="menu-item-price">¥2,200</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">パスタ（本日のスペシャル）</div>
+                    <div class="menu-item-desc">スープ、サラダ付き</div>
+                </div>
+                <div class="menu-item-price">¥1,600</div>
+            </div>
+
+            <div class="menu-section-title">Formule · コース</div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">ランチコース A</div>
+                    <div class="menu-item-desc">前菜・メイン・デザート・コーヒー</div>
+                </div>
+                <div class="menu-item-price">¥3,200</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">ランチコース B（シェフのおすすめ）</div>
+                    <div class="menu-item-desc">前菜2品・メイン2品・デザート・コーヒー</div>
+                </div>
+                <div class="menu-item-price">¥5,500</div>
+            </div>
+
+            <div class="menu-section-title">Dessert · デザート</div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">本日のデザート</div>
+                    <div class="menu-item-desc">内容は日替わり</div>
+                </div>
+                <div class="menu-item-price">¥900</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">抹茶のクレームブリュレ</div>
+                    <div class="menu-item-desc">京都産宇治抹茶使用</div>
+                </div>
+                <div class="menu-item-price">¥1,200</div>
+            </div>
+            <div class="menu-note">※価格はすべて税込です。アレルギーのある方はお申し付けください。内容は仕入れ状況により変更になる場合があります。</div>
+        </div>
+
+        <!-- DINNER -->
+        <div class="menu-content" id="tab-dinner">
+            <div class="menu-section-title">Amuse-bouche · アミューズ</div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">本日のアミューズ一口</div>
+                    <div class="menu-item-desc">コース前の小さなお楽しみ</div>
+                </div>
+                <div class="menu-item-price">コース含む</div>
+            </div>
+
+            <div class="menu-section-title">Entrée · 前菜</div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">フォアグラのポワレ 桃のコンポート添え</div>
+                    <div class="menu-item-desc">バルサミコの香り</div>
+                </div>
+                <div class="menu-item-price">¥2,800</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">帆立貝のカルパッチョ</div>
+                    <div class="menu-item-desc">柚子ヴィネグレット、キャビア少々</div>
+                </div>
+                <div class="menu-item-price">¥2,400</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">オニオングラタンスープ</div>
+                    <div class="menu-item-desc">グリュイエールチーズたっぷり</div>
+                </div>
+                <div class="menu-item-price">¥1,400</div>
+            </div>
+
+            <div class="menu-section-title">Plat · メイン</div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">黒毛和牛フィレ 200g ポワレ</div>
+                    <div class="menu-item-desc">マデラソース、季節の野菜</div>
+                </div>
+                <div class="menu-item-price">¥7,800</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">真鯛とアサリのブイヤベース</div>
+                    <div class="menu-item-desc">サフラン風味、ルイユとともに</div>
+                </div>
+                <div class="menu-item-price">¥4,800</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">鴨胸肉のロースト オレンジソース</div>
+                    <div class="menu-item-desc">ほうれん草のソテー、ポムサルテ</div>
+                </div>
+                <div class="menu-item-price">¥5,600</div>
+            </div>
+
+            <div class="menu-section-title">Course · ディナーコース</div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">桜コース（スタンダード）</div>
+                    <div class="menu-item-desc">前菜2品・メイン・デザート・コーヒー</div>
+                </div>
+                <div class="menu-item-price">¥9,800</div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <div class="menu-item-name">月コース（シェフズスペシャル）</div>
+                    <div class="menu-item-desc">アミューズ・前菜3品・魚・肉・デザート2品・コーヒー</div>
+                </div>
+                <div class="menu-item-price">¥16,500</div>
+            </div>
+            <div class="menu-note">※価格はすべて税込・サービス料別です。ソムリエによるワインペアリングも承ります（+¥4,500〜）。アレルギーや食事制限はご予約時にお知らせください。</div>
+        </div>
+    </div>
+</section>
+
+<!-- CHEF -->
+<section class="chef" id="chef">
+    <div class="chef-inner">
+        <div class="chef-text">
+            <div class="chef-label">Chef's Profile</div>
+            <h2>上田 健一郎</h2>
+            <div class="chef-role">オーナーシェフ / フランス料理</div>
+            <p>
+                東京の老舗フランス料理店で修業後、リヨンとパリで計8年間、
+                三ツ星レストランのキッチンに立つ。帰国後、2018年にSAKURA BISTROをオープン。
+            </p>
+            <p>
+                「フランスで学んだ技術に、日本の繊細さを重ねると、
+                世界中のどこにもない料理が生まれる」。
+                その信念のもと、日本各地の生産者と直接繋がり、最良の食材を選び続けています。
+            </p>
+            <p>
+                食材の声を聞き、余計なことをしない。
+                シンプルゆえに、深い。それがSAKURA BISTROの哲学です。
+            </p>
+        </div>
+        <div class="chef-photo">👨‍🍳</div>
+    </div>
+</section>
+
+<!-- ACCESS -->
+<section class="access" id="access">
+    <div class="access-inner">
+        <div class="access-header">
+            <div class="access-label">Access & Hours</div>
+            <h2>アクセス・営業時間</h2>
+        </div>
+        <div class="access-grid">
+            <div class="access-map">
+                <div class="access-map-icon">📍</div>
+                <p>地図を表示する</p>
+            </div>
+            <div class="access-info">
+                <div class="access-info-row">
+                    <div class="access-info-label">住所</div>
+                    <div class="access-info-value">
+                        <strong>〒150-0002</strong>
+                        東京都渋谷区渋谷X-X-X<br>
+                        〇〇ビル 2F
+                    </div>
+                </div>
+                <div class="access-info-row">
+                    <div class="access-info-label">最寄駅</div>
+                    <div class="access-info-value">
+                        渋谷駅 東口より徒歩5分
+                    </div>
+                </div>
+                <div class="access-info-row">
+                    <div class="access-info-label">営業時間</div>
+                    <div class="access-info-value">
+                        <strong>ランチ</strong>11:30〜14:00（L.O. 13:30）<br>
+                        <strong>ディナー</strong>18:00〜22:00（L.O. 21:00）
+                    </div>
+                </div>
+                <div class="access-info-row">
+                    <div class="access-info-label">定休日</div>
+                    <div class="access-info-value">毎週月曜日・火曜日ランチ</div>
+                </div>
+                <div class="access-info-row">
+                    <div class="access-info-label">予約</div>
+                    <div class="access-info-value">
+                        ディナーは要予約。<br>
+                        ランチは予約不要（混雑時はお待ちいただく場合があります）
+                    </div>
+                </div>
+                <div class="access-info-row">
+                    <div class="access-info-label">電話</div>
+                    <div class="access-info-value">03-XXXX-XXXX</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserve">
+    <div class="reserve-label">Reservation</div>
+    <h2>ご予約はお電話または<br>オンラインで</h2>
+    <p>
+        ディナーは事前予約をおすすめします。<br>
+        記念日・特別なご要望はご予約時にお知らせください。
+    </p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="tel:03-XXXX-XXXX" class="btn-gold">📞 電話でご予約</a>
+        <a href="#" class="btn-outline-white">オンライン予約</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div>
+                <div class="footer-logo-en">SAKURA BISTRO</div>
+                <div class="footer-logo-ja">桜ビストロ</div>
+                <p class="footer-desc">
+                    四季の恵みを、心を込めた一皿に。<br>
+                    東京・渋谷の隠れ家フレンチビストロ。
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>メニュー</h4>
+                <ul>
+                    <li><a href="#menu">ランチ</a></li>
+                    <li><a href="#menu">ディナー</a></li>
+                    <li><a href="#featured">今月のおすすめ</a></li>
+                    <li><a href="#">ワインリスト</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>インフォメーション</h4>
+                <ul>
+                    <li><a href="#concept">コンセプト</a></li>
+                    <li><a href="#chef">シェフ紹介</a></li>
+                    <li><a href="#access">アクセス</a></li>
+                    <li><a href="#reserve">ご予約</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 SAKURA BISTRO. All rights reserved.</span>
+            <span>東京都渋谷区渋谷X-X-X</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function toggleNav() {
+        document.getElementById('navLinks').classList.toggle('open');
+    }
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    function switchTab(btn, tabId) {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.menu-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + tabId).classList.add('active');
+    }
+</script>
+</body>
+</html>
